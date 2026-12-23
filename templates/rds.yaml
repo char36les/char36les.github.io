@@ -1,0 +1,84 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Charles Nixon Portfolio - RDS
+
+# Private MySQL database for the app tier.
+# Deploy vpc.yaml and sg.yaml first, then pass their outputs in as parameters.
+# The master password is generated and stored in Secrets Manager by RDS, so no
+# password appears in this file or in the stack parameters.
+# Cost note: RDS is billed while it runs. Delete the stack when you finish.
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: Charles Nixon Portfolio - RDS VPC id
+  PrivateSubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Charles Nixon Portfolio - RDS two private subnets in different Availability Zones
+  AppSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Charles Nixon Portfolio - RDS app server security group allowed to connect
+  DbInstanceClass:
+    Type: String
+    Default: db.t3.micro
+    Description: Charles Nixon Portfolio - RDS instance size
+  MultiAz:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: Charles Nixon Portfolio - RDS standby in a second Availability Zone (extra cost)
+
+Resources:
+  DbSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Charles Nixon Portfolio - SG (database)
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 3306
+          ToPort: 3306
+          SourceSecurityGroupId: !Ref AppSecurityGroupId
+          Description: MySQL from the app servers only
+      Tags:
+        - Key: Name
+          Value: Charles Nixon Portfolio - SG database
+
+  DbSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Charles Nixon Portfolio - RDS subnet group
+      SubnetIds: !Ref PrivateSubnetIds
+      Tags:
+        - Key: Name
+          Value: Charles Nixon Portfolio - RDS subnet group
+
+  DbInstance:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      Engine: mysql
+      DBInstanceClass: !Ref DbInstanceClass
+      AllocatedStorage: "20"
+      StorageType: gp3
+      StorageEncrypted: true
+      DBName: appdb
+      MasterUsername: dbadmin
+      ManageMasterUserPassword: true
+      MultiAZ: !Ref MultiAz
+      PubliclyAccessible: false
+      BackupRetentionPeriod: 7
+      DBSubnetGroupName: !Ref DbSubnetGroup
+      VPCSecurityGroups:
+        - !Ref DbSecurityGroup
+      Tags:
+        - Key: Name
+          Value: Charles Nixon Portfolio - RDS
+
+Outputs:
+  DbEndpoint:
+    Description: Charles Nixon Portfolio - RDS database address
+    Value: !GetAtt DbInstance.Endpoint.Address
+  DbSecretArn:
+    Description: Charles Nixon Portfolio - RDS Secrets Manager entry holding the master password
+    Value: !GetAtt DbInstance.MasterUserSecret.SecretArn

@@ -1,0 +1,79 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Charles Nixon Portfolio - SG
+
+# Layered security groups for a load-balanced web tier with an admin host.
+# Traffic path: internet -> load balancer -> app servers.
+# SSH is only allowed from the admin host, and the admin host only accepts
+# SSH from one address range that you supply.
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: Charles Nixon Portfolio - SG VPC to create the groups in
+  AdminCidr:
+    Type: String
+    AllowedPattern: '^(\d{1,3}\.){3}\d{1,3}/\d{1,2}$'
+    ConstraintDescription: Enter a CIDR range such as 203.0.113.10/32 (your own public IP)
+    Description: Charles Nixon Portfolio - SG address range allowed to SSH to the admin host. No default on purpose.
+
+Resources:
+  AlbSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Charles Nixon Portfolio - SG (load balancer)
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+          Description: HTTP from the internet
+      Tags:
+        - Key: Name
+          Value: Charles Nixon Portfolio - SG load balancer
+
+  AdminSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Charles Nixon Portfolio - SG (admin host)
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: !Ref AdminCidr
+          Description: SSH from my address only
+      Tags:
+        - Key: Name
+          Value: Charles Nixon Portfolio - SG admin host
+
+  AppSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Charles Nixon Portfolio - SG (app servers)
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          SourceSecurityGroupId: !Ref AlbSecurityGroup
+          Description: HTTP from the load balancer only
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          SourceSecurityGroupId: !Ref AdminSecurityGroup
+          Description: SSH from the admin host only
+      Tags:
+        - Key: Name
+          Value: Charles Nixon Portfolio - SG app servers
+
+Outputs:
+  AlbSecurityGroupId:
+    Description: Charles Nixon Portfolio - SG load balancer group id
+    Value: !Ref AlbSecurityGroup
+  AdminSecurityGroupId:
+    Description: Charles Nixon Portfolio - SG admin host group id
+    Value: !Ref AdminSecurityGroup
+  AppSecurityGroupId:
+    Description: Charles Nixon Portfolio - SG app servers group id
+    Value: !Ref AppSecurityGroup
