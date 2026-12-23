@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charles Nixon | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <nav class="topnav">
+  <a href="index.html#index">Home</a>
+  <a href="offence.html" >Cyber Offence</a>
+  <a href="defence.html">Cyber Defence</a>
+  <a href="networking.html">Networking</a>
+  <a href="cloud.html"aria-current="page">Cloud</a>
+  <a href="projects.html" >Projects</a>
+  <a href="certifications.html">Certifications</a>
+</nav>
+</header>
+
+<main class="page">
+    <h1 class="underline">Cloud Architecture</h1>
+<p class="lead tight"><em>AWS challenge labs and CloudFormation templates, built in sandbox environments. </em> </p>
+  <p class="notice"><em> Level of experience: Foundational to intermediate, AWS only. The work below was done in sandbox lab accounts. It is not production experience. </em> </p>
+
+  <br><h4>Lab experience</h4>
+
+  <p class="entry">These challenge labs where given with limited instructions. They cover high availability and scaling, infrastructure as code, storage, network design and database migration.
+      Each entry below describes the skill at a general level. <br>
+  <a href="#templates">Click here to view my YAML templates</a> </p>
+
+  <h4>Techniques</h4>
+
+  <article class="entry">
+    <h3>Scalable and highly available web tier</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Inspected an existing VPC and extended it across a second Availability Zone with an extra NAT gateway and route. I built a launch template from a prebuilt image, an Auto Scaling group across private subnets, and an Application Load Balancer in the public subnets. I tested the setup by generating CPU load on an instance and watching new instances launch.</dd>
+      <dt>Why it matters</dt>
+      <dd>A single server in one Availability Zone is a single point of failure and cannot absorb a traffic spike.</dd>
+      <dt>How I'd improve it</dt>
+      <dd>Add HTTPS with a managed certificate, a web application firewall, a NAT gateway per Availability Zone, and alarms on the load balancer and instance health.</dd>
+      <dt>Services</dt>
+      <dd>VPC, EC2, Elastic Load Balancing, EC2 Auto Scaling, CloudWatch, Systems Manager Session Manager</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Infrastructure as code with CloudFormation</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Wrote a template from scratch, created and updated stacks from the command line, and validated templates before deploying. I layered a network stack and an application stack, pushed template changes to a Git repository that triggered a pipeline to update the stacks, and reused the same templates to build the environment in a second Region.</dd>
+      <dt>Why it matters</dt>
+      <dd>Repeatable templates give matching development and production environments and make new Regions quick to build.</dd>
+      <dt>How I'd improve it</dt>
+      <dd>Add template linting and review to the pipeline, use parameters instead of hard-coded values, and keep stacks small so a change touches one layer.</dd>
+      <dt>Services</dt>
+      <dd>CloudFormation, AWS CLI, Git, a code repository service, CodePipeline</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Static website hosting and data protection in S3</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Created a bucket to host a static website, uploaded content, and granted public read access with a bucket policy. I enabled versioning, set lifecycle rules, and configured replication to a bucket in another Region.</dd>
+      <dt>Why it matters</dt>
+      <dd>Versioning and replication protect against accidental deletion and regional failure, and lifecycle rules control storage cost.</dd>
+      <dt>How I'd improve it</dt>
+      <dd>Keep the bucket private and serve it through CloudFront with origin access control, turn on default encryption, and enforce TLS-only access in the bucket policy.</dd>
+      <dt>Services</dt>
+      <dd>S3, IAM</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>VPC design with a bastion host</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Built a VPC with public and private subnets, a NAT gateway and an instance in the private subnet. I reached the private instance through a bastion host with SSH forwarding, then added a network ACL and tested what it allowed and blocked.</dd>
+      <dt>Why it matters</dt>
+      <dd>Keeping servers in private subnets and limiting admin access to one hardened host reduces the attack surface.</dd>
+      <dt>How I'd improve it</dt>
+      <dd>Restrict SSH to a known address range, replace the bastion with Session Manager, and turn on VPC flow logs to review traffic.</dd>
+      <dt>Services</dt>
+      <dd>VPC, EC2, network ACLs, security groups</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Database migration to Amazon RDS</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Created an RDS database instance, reviewed the existing application deployment, exported data from a database running on an EC2 instance, imported it into RDS, and pointed the application at the new database.</dd>
+      <dt>Why it matters</dt>
+      <dd>A managed database takes over backups, patching and failover that are easy to neglect on a self-managed server.</dd>
+      <dt>How I'd improve it</dt>
+      <dd>Keep the database in private subnets with a security group that only admits the app tier, store credentials in Secrets Manager, encrypt storage, and use Multi-AZ for production.</dd>
+      <dt>Services</dt>
+      <dd>RDS, EC2, VPC security groups</dd>
+    </dl>
+  </article>
+
+  <h4 id="templates">My CloudFormation templates</h4>
+  <p>These are templates I wrote myself for sandbox use. Each one has a short description below and the full file in my repository.</p>
+
+  <p><strong>Status:</strong> validated with cfn-lint, deployed and tested in a sandbox account in December 2026. .</p>
+
+
+  <article class="entry">
+    <h3>VPC</h3>
+    <p>A two-Availability-Zone network with public and private subnets, an internet gateway and an optional NAT gateway. <a href="https://github.com/char36les/char36les.github.io/tree/main/templates/vpc.yaml">View</a></p>
+  </article>
+
+  <article class="entry">
+    <h3>Security groups</h3>
+    <p>Layered groups for a load balancer, an admin host and app servers. SSH is only allowed from one address range, and the app tier only accepts traffic from the load balancer. <a href="https://github.com/char36les/char36les.github.io/tree/main/templates/sg.yaml">View</a></p>
+  </article>
+
+  <article class="entry">
+    <h3>Load balancer and Auto Scaling group</h3>
+    <p>An Application Load Balancer in front of an Auto Scaling group that scales on average CPU. Instances have no SSH key and use Session Manager. <a href="https://github.com/char36les/char36les.github.io/tree/main/templates/alb-asg.yaml">View</a></p>
+  </article>
+
+  <article class="entry">
+    <h3>S3 bucket</h3>
+    <p>A private bucket with versioning, default encryption, lifecycle rules and a policy that denies non-TLS access. <a href="https://github.com/char36les/char36les.github.io/tree/main/templates/s3.yaml">View</a></p>
+  </article>
+
+  <article class="entry">
+    <h3>RDS database</h3>
+    <p>A private MySQL instance that only accepts connections from the app tier. The password is generated and held in Secrets Manager, so it never appears in the template. <a href="https://github.com/char36les/char36les.github.io/tree/main/templates/rds.yaml">View</a></p>
+  </article>
+</main>
+
+</body>
+</html>

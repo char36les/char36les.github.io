@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Networking | Charles Nixon</title>
+  <meta name="description" content="Routing and switching labs built and configured in Cisco Packet Tracer.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <nav class="topnav">
+  <a href="index.html#index">Home</a>
+  <a href="offence.html">Cyber Offence</a>
+  <a href="defence.html">Cyber Defence</a>
+  <a href="networking.html"aria-current="page">Networking</a>
+  <a href="cloud.html">Cloud</a>
+  <a href="projects.html">Projects</a>
+  <a href="certifications.html">Certifications</a>
+</nav>
+</header>
+
+<main class="page">
+    <h1 class="underline">Networking</h1>
+    <p class="lead tight"><em>Routing and switching built and configured in Cisco Packet Tracer </em> </p>
+    <p class="notice"><em> These labs were built in Packet Tracer, not on physical equipment. </em> </p>
+
+    <br><h4>Small office builds</h4>
+
+<article class="entry">
+  <h3>Small routed network with basic hardening</h3>
+  <dl>
+    <dt>What I built</dt>
+    <dd>A small network from scratch: one router, two switches and two PCs on separate subnets, with the router joining them. I named and cabled the devices, set interface addresses and descriptions, added password protection and a login banner, gave the switches management addresses with a default gateway, and tested connectivity end to end.</dd>
+    <dt>What I learned</dt>
+    <dd>Basic device hardening, and that switches need a default gateway just like hosts if they are to be managed from another subnet.</dd>
+    <dt>Tools</dt>
+    <dd>Cisco Packet Tracer, IOS command line</dd>
+  </dl>
+</article>
+
+<article class="entry">
+  <h3>Small office network with DHCP, DNS, web and NAT</h3>
+  <dl>
+    <dt>What I built</dt>
+    <dd>A branch office connected to a simulated ISP. The ISP side was supplied, and I configured the branch side: a router with a static inside address and a DHCP-assigned outside address, and a server providing DHCP, DNS and a web page. I set up NAT with overload so private hosts could reach the simulated internet, and hardened the site by shutting down unused switch ports and disabling SNMP and CDP.</dd>
+    <dt>What I learned</dt>
+    <dd>How DHCP, DNS and NAT work together to give a small site working internet access. A failed ping before NAT and a successful one after made the purpose of NAT clear.</dd>
+    <dt>Tools</dt>
+    <dd>Cisco Packet Tracer, IOS command line</dd>
+  </dl>
+</article>
+
+<h4>Switching</h4>
+
+<article class="entry">
+  <h3>Switch management and Layer 2 behaviour</h3>
+  <dl>
+    <dt>What I built</dt>
+    <dd>Configured a switch for secure local and remote management using a dedicated management VLAN instead of the default one, with IPv4 and IPv6 addresses, secured console and remote lines, and a Telnet test. In a separate exercise I observed how switches learn MAC addresses (viewing, clearing and adding a static entry) and how ARP maps IP addresses to MAC addresses, inspecting the frames in Packet Tracer's Simulation mode.</dd>
+    <dt>What I learned</dt>
+    <dd>Telnet sends everything in plain text, which is why SSH is preferred. MAC and ARP entries are learned dynamically, which keeps traffic efficient but adds a small delay on the first packet.</dd>
+    <dt>Tools</dt>
+    <dd>Cisco Packet Tracer, IOS command line, Simulation mode</dd>
+  </dl>
+</article>
+
+<article class="entry">
+  <h3>VLANs and trunking</h3>
+  <dl>
+    <dt>What I built</dt>
+    <dd>Two switches, each with a PC. I created and named VLANs, assigned ports, moved the management address off the default VLAN, and linked the switches with a trunk. I brought the trunk up with DTP first, then replaced it with a manual trunk using a dedicated native VLAN, and reset the VLAN database at the end.</dd>
+    <dt>What I learned</dt>
+    <dd>VLANs split a switch into separate broadcast domains, and a trunk lets them span several switches. A manual trunk is more predictable than DTP negotiation, and ports should be reassigned before their VLAN is deleted.</dd>
+    <dt>Tools</dt>
+    <dd>Cisco Packet Tracer, IOS command line</dd>
+  </dl>
+</article>
+
+<h4>Inter-VLAN routing</h4>
+
+<article class="entry">
+  <h3>Router-on-a-stick</h3>
+  <dl>
+    <dt>What I built</dt>
+    <dd>A network from scratch with one router, two switches and two PCs in different VLANs. I trunked the switches and the router link, limited the trunks to the VLANs they needed with a dedicated native VLAN, and created one sub-interface per VLAN as each VLAN's gateway. Unused ports went into an unused VLAN and were shut down. I tested connectivity across VLANs and traced the path through the router.</dd>
+    <dt>What I learned</dt>
+    <dd>Hosts in different VLANs need a Layer 3 device to communicate. One trunked link can route several VLANs, but all inter-VLAN traffic shares it, which can become a bottleneck on larger networks.</dd>
+    <dt>Tools</dt>
+    <dd>Cisco Packet Tracer, IOS command line</dd>
+  </dl>
+</article>
+
+<article class="entry">
+  <h3>Layer 3 switch inter-VLAN routing</h3>
+  <dl>
+    <dt>What I built</dt>
+    <dd>On a supplied topology, I configured a multilayer switch to route between VLANs without a separate router: a routed port, switched virtual interfaces as gateways, a trunk to an access switch, and routing enabled first for IPv4 and then for IPv6. I tested connectivity within and between VLANs and out to a simulated cloud.</dd>
+    <dt>What I learned</dt>
+    <dd>Switched virtual interfaces let a Layer 3 switch act as the gateway for each VLAN, which scales better than router-on-a-stick.</dd>
+    <dt>Tools</dt>
+    <dd>Cisco Packet Tracer, IOS command line</dd>
+  </dl>
+</article>
+
+<h4>Routing and resilience</h4>
+
+<article class="entry">
+  <h3>Static, default and floating static routes</h3>
+  <dl>
+    <dt>What I did</dt>
+    <dd>On a supplied two-router topology, I verified static, default and floating static routes for IPv4 and IPv6, then shut down the primary link to watch the backup route take over and restored it to see the primary return.</dd>
+    <dt>What I learned</dt>
+    <dd>A floating static route has a higher administrative distance, so it stays out of the routing table until the preferred route disappears. Static routing is simple and predictable but does not adapt on its own, which is why larger networks use dynamic routing.</dd>
+    <dt>Tools</dt>
+    <dd>Cisco Packet Tracer, IOS command line</dd>
+  </dl>
+</article>
+
+<article class="entry">
+  <h3>Gateway redundancy with HSRP</h3>
+  <dl>
+    <dt>What I built</dt>
+    <dd>On a supplied topology, I configured two routers to share one virtual gateway address, with one active router (higher priority and preemption) and one standby. I pointed the hosts and switches at the virtual address, then removed the active router's link to watch the failover and reconnected it to watch the recovery.</dd>
+    <dt>What I learned</dt>
+    <dd>HSRP removes the router as a single point of failure. There is a short delay while the loss is detected, after which the standby takes over with no host changes. Preemption returns the active role to the preferred router once it is back.</dd>
+    <dt>Tools</dt>
+    <dd>Cisco Packet Tracer, IOS command line</dd>
+  </dl>
+</article>
+
+
+<h4>Security and services</h4>
+
+<article class="entry">
+  <h3>Extended ACLs</h3>
+  <dl>
+    <dt>What I built</dt>
+    <dd>A small company network from scratch with VLANs, trunks and router-on-a-stick routing. I enabled SSH and secure web access on the devices with local authentication, then wrote extended ACLs applied inbound on the interface closest to the source to enforce several traffic policies between departments. I tested before and after against a pass and fail table.</dd>
+    <dt>What I learned</dt>
+    <dd>Extended ACLs filter by source, destination, protocol and port, so one ACL can express several policies. A final permit keeps everything else working, and placing the ACL near the source stops unwanted traffic from crossing the router.</dd>
+    <dt>Tools</dt>
+    <dd>Cisco Packet Tracer, IOS command line</dd>
+  </dl>
+</article>
+
+<article class="entry">
+  <h3>NAT for IPv4</h3>
+  <dl>
+    <dt>What I built</dt>
+    <dd>On a supplied two-router topology, I configured dynamic NAT with an address pool, then PAT (overload) first with a pool and then with the router's outside interface, and finally static NAT for one inside host. I checked the translation table at each step.</dd>
+    <dt>What I learned</dt>
+    <dd>Dynamic NAT is limited by the size of the pool, while PAT lets many hosts share one address by tracking sessions with port numbers. Static NAT makes an inside device reachable from outside, so it needs proper security controls in a real network.</dd>
+    <dt>Tools</dt>
+    <dd>Cisco Packet Tracer, IOS command line</dd>
+  </dl>
+</article>

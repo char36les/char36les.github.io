@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charles Nixon | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <nav class="topnav">
+  <a href="index.html#index">Home</a>
+  <a href="offence.html" aria-current="page">Cyber Offence</a>
+  <a href="defence.html">Cyber Defence</a>
+  <a href="networking.html">Networking</a>
+  <a href="cloud.html">Cloud</a>
+  <a href="projects.html">Projects</a>
+  <a href="certifications.html">Certifications</a>
+</nav>
+</header>
+
+<main class="page">
+    <h1 class="underline">Cyber Offence</h1>
+    <p class="lead tight"><em>Techniques practised in OffSec lab environments. This is lab experience, not production work.</em></p>
+    <p class="notice"><em>OffSec's terms restrict sharing lab walkthroughs and course content, so the entries on this site describe skills
+        at technique level only. There are no machine names, flags, IP addresses, exercise questions, command sequences or screenshots of lab material here.</em></p>
+
+  <br><h4>Reconnaissance and enumeration</h4>
+
+  <article class="entry">
+    <h3>Open-source reconnaissance</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Gathered information on a target organisation from public sources only: domain registration records, search engine operators, an internet-wide device search, third-party technology profiling and public code repositories. I also reviewed what automated secret scanners can flag, and used LLM-assisted queries as leads to check against other sources.</dd>
+      <dt>Why it matters</dt>
+      <dd>Public data reveals infrastructure, staff, technologies and leaked secrets without touching the target.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Use private registration and role-based contacts, keep sensitive paths and secrets out of public indexes and repositories, run secret scanning, and limit version and technology disclosure.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1596.002, T1593.002, T1593.003, T1596.005</dd>
+    </dl>
+  </article>
+
+   <article class="entry">
+    <h3>DNS enumeration</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Queried record types manually, brute-forced hostnames, ran reverse lookups and automated discovery, including with custom and LLM-generated wordlists, from Linux and Windows hosts.</dd>
+      <dt>Why it matters</dt>
+      <dd>DNS exposes hosts, mail servers and services. This is active reconnaissance, because it queries the target's name servers.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Restrict zone transfers, avoid descriptive hostnames and needless PTR records, and monitor for brute-force query volume.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1590.002, T1595.003</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Network scanning and host discovery</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Ran TCP connect, SYN and UDP scans plus ping and port sweeps, fingerprinted operating systems and services, and compared scan traffic in packet captures.</dd>
+      <dt>Why it matters</dt>
+      <dd>Scans show which hosts and services are reachable. UDP results are less reliable than TCP results.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Default-deny firewalling, filter unneeded ports, and alert on scan patterns.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1595.001, T1046</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Windows and network service enumeration (SMB, SMTP, SNMP)</h3>
+
+    <dl>
+      <dt>What I did</dt>
+      <dd>Enumerated NetBIOS and SMB shares, tested a mail server for user enumeration, and queried SNMP using discovered community strings.</dd>
+      <dt>Why it matters</dt>
+      <dd>Weak legacy services leak users, shares, software and configuration.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Disable SMBv1 and NetBIOS where unneeded, disable or standardise mail verification commands, use SNMPv3 with no default community strings, and restrict access.</dd>
+    </dl>
+  </article>
+
+  <h4>Vulnerability scanning</h4>
+
+  <article class="entry">
+    <h3>Vulnerability scanning and verification</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Ran unauthenticated and credentialed scans and compared the results. I used targeted plugin checks and script-based scanning, added a third-party script, and confirmed a finding manually instead of trusting a version-based result.</dd>
+      <dt>Why it matters</dt>
+      <dd>Scanners produce false positives and false negatives, and the scan type changes what is visible.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Patch management, track backported fixes, scan the external surface regularly, and vet third-party scripts before running them.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1595.002, T1046</dd>
+    </dl>
+  </article>
+
+  <h4>Web application attacks</h4>
+
+  <article class="entry">
+    <h3>Directory traversal</h3>
+
+    <dl>
+      <dt>What I did</dt>
+      <dd>Manipulated a path parameter to read files outside the web root, including bypassing filters with encoding.</dd>
+      <dt>Why it matters</dt>
+      <dd>It can expose configuration files and credentials.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Validate and canonicalise paths, restrict access to the document root, and run services with least privilege.</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Local file inclusion and log poisoning</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Used a file inclusion flaw together with injected content in a web server log to execute code and obtain a reverse shell.</dd>
+      <dt>Why it matters</dt>
+      <dd>One input validation flaw becomes remote code execution.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Never include user-controlled paths, and restrict script execution to trusted directories.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1190</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>SQL injection</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Reviewed code where user input is concatenated into queries, used error-based injection to confirm a flaw, bypassed a login, and extracted the database version and password hashes.</dd>
+      <dt>Why it matters</dt>
+      <dd>It allows authentication bypass and data theft.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Prepared statements, input validation, no verbose errors in production, and least-privilege database accounts.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1190</dd>
+    </dl>
+  </article>
+
+  <h4>Linux privilege escalation</h4>
+
+  <article class="entry">
+    <h3>Local enumeration (manual and automated)</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>From a low-privileged shell, gathered users, kernel and OS details, processes, network configuration and scheduled tasks. I then ran an enumeration script that flagged a misconfigured critical file.</dd>
+      <dt>Why it matters</dt>
+      <dd>Enumeration finds the misconfigurations that escalation depends on.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Regular permission audits, configuration baselines, and restricting readable configuration files.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1082, T1033, T1057, T1016, T1049, T1053.003, T1083</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Credential hunting</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Found clear-text credentials in environment variables, process command lines and captured local traffic, and brute-forced an account with a custom wordlist.</dd>
+      <dt>Why it matters</dt>
+      <dd>Reused credentials are a common route to higher privileges.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Keep secrets out of environment variables and command lines, use passphrase-protected keys, rate-limit logins, and scope sudo rights for capture tools.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1552.001, T1110, T1040</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Insecure scheduled tasks (cron)</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Enumerated scheduled jobs and identified a job running a script from a location a low-privileged user could write to, demonstrating privilege escalation to root.</dd>
+      <dt>Why it matters</dt>
+      <dd>Writable paths in root-run jobs give code execution as root.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Restrict write access, use absolute paths, apply least privilege, and monitor cron changes.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1053.003</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Writable account file</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Used a world-writable account file to add a privileged account and switch to it.</dd>
+      <dt>Why it matters</dt>
+      <dd>A file permission mistake turns into full root compromise.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Correct the permissions and use file integrity monitoring on account files.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1136.001</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>SUID, capabilities and sudo misconfiguration</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Found SUID binaries, binaries with capabilities and sudo permissions, and abused them to obtain a root shell.</dd>
+      <dt>Why it matters</dt>
+      <dd>Binaries that can spawn shells or read files turn small privileges into root.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Audit SUID binaries and capabilities, grant minimal sudo rights, and keep mandatory access control such as AppArmor or SELinux enforced.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1548.001, T1548.003</dd>
+    </dl>
+  </article>
+
+
+
+  <h4>Remote access and credentials</h4>
+
+  <article class="entry">
+    <h3>Remote access, file transfer and shells</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Logged in to remote hosts, copied files, transferred data with several command-line tools, and set up bind and reverse shells in a lab.</dd>
+      <dt>Why it matters</dt>
+      <dd>The same everyday tools are used by attackers for access and transfer.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Egress filtering, key-based SSH, disabling anonymous FTP in favour of encrypted alternatives, removing unneeded binaries, and monitoring for unusual listeners.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1021.004, T1105, T1059.004, T1571</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Encoding, hashing and password cracking</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Converted data between encodings including Base64 on Linux and Windows, generated and compared hashes, and ran a wordlist attack on a hash with John the Ripper.</dd>
+      <dt>Why it matters</dt>
+      <dd>Encoding is not protection, and weak hashing makes cracking cheap.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Use salted, slow password hashing, long passphrases and MFA, and verify downloads with hashes.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1140, T1132.001, T1110.002</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Windows command-line enumeration</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Used cmd.exe, PowerShell and built-in utilities to navigate the file system, collect system information and environment variables, and search files and their contents for sensitive strings.</dd>
+      <dt>Why it matters</dt>
+      <dd>Native tools give an attacker discovery without bringing extra malware.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Least-privilege NTFS permissions, file auditing, PowerShell logging, and no plaintext credentials on disk.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1082, T1083, T1552.001, T1059.001, T1059.003</dd>
+    </dl>
+  </article>
+</main>
+
+</body>
+</html>

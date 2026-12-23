@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Charles Nixon</title>
+  <meta name="description" content="Small Python projects and tools, with the code and a replay of each script running.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+</head>
+<body>
+
+<header class="page-header">
+  <nav class="topnav">
+  <a href="index.html#index">Home</a>
+  <a href="offence.html">Cyber Offence</a>
+  <a href="defence.html">Cyber Defence</a>
+  <a href="networking.html">Networking</a>
+  <a href="cloud.html">Cloud</a>
+  <a href="projects.html" aria-current="page">Projects</a>
+  <a href="certifications.html">Certifications</a>
+</nav>
+</header>
+
+<main class="page">
+  <h1 class="underline">Projects</h1>
+    <p class="lead tight"><em>Small Python projects, from games to tools. I wrote them to learn, and none of them is production software. </em> </p>
+  <p class="notice"> <em> All outputs are a recording of a real run, replayed on the page. The scripts are not running live in your browser.
+      I wrote the first versions of most of these a few years ago. <br>In December 2026 I fixed bugs and merged some of them, with help from Claude,
+      Anthropic's AI assistant. </p> <br> </em>
+
+  <h4 class="underline">Personal projects</h4>
+
+  <article class="entry">
+    <h3>Age guessing game</h3>
+    <div class="proj-meta">
+       <span class="proj-note">Python: random, loops, conditionals, user input</span>
+    </div>
+    <p class="proj-summary">Basic game where the computer tries to guess your age. After each guess you tell it whether it was too high, too low or correct,
+        and it narrows its range. It gets five tries.</p>
+    <p class ="notice">Alter MAX_GUESSES to change how many guesses the computer can take!</p>
+    <div class="demo">
+      <div class="demo-panel demo-code">
+        <div class="demo-bar"><span>Python</span></div>
+        <pre tabindex="0" aria-label="Python source code"><code>import random
+
+MAX_GUESSES = 5
+
+low = 1
+high = 100
+guesses = 0
+found = False
+
+Name = input("What is your name? ")
+print(f"Hello {Name} I am going to guess your age within {MAX_GUESSES} steps")
+
+while guesses &lt; MAX_GUESSES and not found:
+    if low &gt; high:
+        print("Hmm, those answers don't add up, so I can't narrow it down any further.")
+        break
+
+    guess = random.randint(low, high)
+    print(f"My guess is {guess}")
+    response = input("Was I too high (H), too low (L), or best yet correct (C)? ").strip().upper()
+
+    if response == "H":
+        high = guess - 1
+    elif response == "L":
+        low = guess + 1
+    elif response == "C":
+        found = True
+    else:
+        print("Please enter H, L or C")
+        continue
+
+    guesses += 1
+
+if found:
+    print(f"I knew I could get it, only took me {guesses} guesses!")
+    print(f"Well {Name} it was a great time playing with you. I sure do love to win, until next time bye!")
+else:
+    print(f"Oh Darn... well {Name} you got me this time! But I have a suspicion I'll win next time!")</code></pre>
+      </div>
+      <div class="demo-panel demo-out">
+        <div class="demo-bar">
+          <span>Output (recorded run)</span>
+          <button type="button" class="demo-replay">Replay</button>
+        </div>
+        <pre>What is your name? <span class="typed">user</span>
+Hello user I am going to guess your age within 5 steps
+My guess is 31
+Was I too high (H), too low (L), or best yet correct (C)? <span class="typed">H</span>
+My guess is 10
+Was I too high (H), too low (L), or best yet correct (C)? <span class="typed">L</span>
+My guess is 14
+Was I too high (H), too low (L), or best yet correct (C)? <span class="typed">L</span>
+My guess is 27
+Was I too high (H), too low (L), or best yet correct (C)? <span class="typed">C</span>
+I knew I could get it, only took me 4 guesses!
+Well user it was a great time playing with you. I sure do love to win, until next time bye!</pre>
+      </div>
+      <script type="application/json" class="demo-data">[
+  {
+    "t": "out",
+    "s": "What is your name? "
+  },
+  {
+    "t": "in",
+    "s": "user"
+  },
+  {
+    "t": "out",
+    "s": "Hello user I am going to guess your age within 5 steps\nMy guess is 31\nWas I too high (H), too low (L), or best yet correct (C)? "
+  },
+  {
+    "t": "in",
+    "s": "H"
+  },
+  {
+    "t": "out",
+    "s": "My guess is 10\nWas I too high (H), too low (L), or best yet correct (C)? "
+  },
+  {
+    "t": "in",
+    "s": "L"
+  },
+  {
+    "t": "out",
+    "s": "My guess is 14\nWas I too high (H), too low (L), or best yet correct (C)? "
+  },
+  {
+    "t": "in",
+    "s": "L"
+  },
+  {
+    "t": "out",
+    "s": "My guess is 27\nWas I too high (H), too low (L), or best yet correct (C)? "
+  },
+  {
+    "t": "in",
+    "s": "C"
+  },
+  {
+    "t": "out",
+    "s": "I knew I could get it, only took me 4 guesses!\nWell user it was a great time playing with you. I sure do love to win, until next time bye!\n"
+  }
+]</script>
+    </div>
+  </article>
+
+  <article class="entry">
+    <h3>Age and generation calculator</h3>
+    <div class="proj-meta">
+       <span class="proj-note">Python: datetime, functions, input validation</span>
+    </div>
+
+    <p class="proj-summary">Asks for a date of birth and works out your exact age in years, months and days, how many days and seconds you have been alive,
+        your star sign and your generation. It rejects dates that do not exist or are in the future.</p>
+    <div class="demo">
+      <div class="demo-panel demo-code">
+        <div class="demo-bar"><span>Python</span></div>
+        <pre tabindex="0" aria-label="Python source code"><code>from datetime import datetime, timedelta
+
+# Birth year each generation starts (the ranges Pew Research uses), newest first
+GENERATIONS = [
+    (2013, "Generation Alpha"),
+    (1997, "Generation Z"),
+    (1981, "Millennial"),
+    (1965, "Generation X"),
+    (1946, "Baby Boomer"),
+    (1928, "Silent Generation"),
+    (1901, "Greatest Generation"),
+]
+
+# Month and day each star sign starts, in calendar order
+ZODIAC = [
+    (1, 20, "Aquarius"), (2, 19, "Pisces"), (3, 21, "Aries"),
+    (4, 20, "Taurus"), (5, 21, "Gemini"), (6, 21, "Cancer"),
+    (7, 23, "Leo"), (8, 23, "Virgo"), (9, 23, "Libra"),
+    (10, 23, "Scorpio"), (11, 22, "Sagittarius"), (12, 22, "Capricorn"),
+]
+
+
+def get_zodiac_sign(dob):
+    sign = "Capricorn"  # 1 January to 19 January
+    for month, day, name in ZODIAC:
+        if (dob.month, dob.day) &gt;= (month, day):
+            sign = name
+    return sign
+
+
+def get_generation(year):
+    for start_year, name in GENERATIONS:
+        if year &gt;= start_year:
+            return name
+    return "born before 1901"
+
+
+def get_dob(now):
+    while True:
+        try:
+            year = int(input("Enter Year: "))
+            month = int(input("Enter Month: "))
+            day = int(input("Enter Day: "))
+            dob = datetime(year, month, day)
+        except ValueError:
+            print("That is not a real date, please try again.")
+            continue
+        if dob &gt; now:
+            print("That date is in the future, please try again.")
+            continue
+        return dob
+
+
+Name = input("Enter your name: ")
+now = datetime.now()
+dob = get_dob(now)
+
+# Exact age in years, months and days
+years = now.year - dob.year
+months = now.month - dob.month
+days = now.day - dob.day
+if days &lt; 0:
+    months -= 1
+    last_month_end = now.replace(day=1) - timedelta(days=1)
+    days += last_month_end.day
+if months &lt; 0:
+    years -= 1
+    months += 12
+
+lived = now - dob
+seconds = int(lived.total_seconds())
+
+print(f"\n{Name}, you are {years} years, {months} months and {days} days old")
+print(f"That is {lived.days:,} days, or about {seconds:,} seconds")
+print(f"Star sign: {get_zodiac_sign(dob)}")
+print(f"Generation: {get_generation(dob.year)} (born {dob.year})")</code></pre>
+      </div>
+      <div class="demo-panel demo-out">
+        <div class="demo-bar">
+          <span>Output (recorded run)</span>
+          <button type="button" class="demo-replay">Replay</button>
+        </div>
+        <pre>Enter your name: <span class="typed">user</span>
+Enter Year: <span class="typed">2001</span>
+Enter Month: <span class="typed">6</span>
+Enter Day: <span class="typed">15</span>
+
+user, you are 25 years, 6 months and 4 days old
+That is 9,318 days, or about 805,123,848 seconds
+Star sign: Gemini
+Generation: Generation Z (born 2001)</pre>
+      </div>
+      <script type="application/json" class="demo-data">[
+  {
+    "t": "out",
+    "s": "Enter your name: "
+  },
+  {
+    "t": "in",
+    "s": "user"
+  },
+  {
+    "t": "out",
+    "s": "Enter Year: "
+  },
+  {
+    "t": "in",
+    "s": "2001"
+  },
+  {
+    "t": "out",
+    "s": "Enter Month: "
+  },
+  {
+    "t": "in",
+    "s": "6"
+  },
+  {
+    "t": "out",
+    "s": "Enter Day: "
+  },
+  {
+    "t": "in",
+    "s": "15"
+  },
+  {
+    "t": "out",
+    "s": "\nuser, you are 25 years, 6 months and 4 days old\nThat is 9,318 days, or about 805,123,848 seconds\nStar sign: Gemini\nGeneration: Generation Z (born 2001)\n"
+  }
+]</script>
+    </div>
+    <p class="demo-caption">The date of birth in this recording is made up. Today's date is the date the recording was made.</p>
+  </article>
+
+  <article class="entry">
+    <h3>Deadlock randomiser</h3>
+    <div class="proj-meta">
+       <span class="proj-note">Python: random, functions, file handling</span>
+    </div>
+
+    <p class="proj-summary">Randomises how my friends and I play Deadlock. It has two modes. <br><strong>Streetbrawl</strong> picks three heroes, one for each of three games,
+        then randomises the item slots, build colour and ability point spending for each round. <br>
+        <strong>Standard</strong> picks three heroes to queue for and a random number of items from a list in a text file. (this section is outdated but still fundamentally works)</p>
+    <div class="demo">
+      <div class="demo-panel demo-code">
+        <div class="demo-bar"><span>Python</span></div>
+        <pre tabindex="0" aria-label="Python source code"><code>import random
+
+# --- Settings you can change ---
+MODE = ""            # "1" = Streetbrawl, "2" = Standard. Leave blank to be asked
+ITEMS_FILE = "items.txt"   # one item per line, used by Standard mode
+ROUNDS = 5
+AP_PER_ROUND = [6, 6, 5, 5]      # rounds 1-4. Round 5 maxes out every slot
+TIER_COSTS = {1: 1, 2: 2, 3: 5}  # ability point cost of each upgrade tier
+
+HEROES = [
+    "Abrams", "Apollo", "Bebop", "Billy", "Calico", "Celeste", "The Doorman",
+    "Drifter", "Dynamo", "Graves", "Grey Talon", "Haze", "Holliday",
+    "Infernus", "Ivy", "Kelvin", "Lady Geist", "Lash", "McGinnis", "Mina",
+    "Mirage", "Mo &amp; Krill", "Paige", "Paradox", "Pocket", "Rem", "Seven",
+    "Shiv", "Silver", "Sinclair", "Venator", "Victor", "Vindicta",
+    "Viscous", "Vyper", "Warden", "Wraith", "Yamato",
+]
+
+# Used if items.txt is not found
+SAMPLE_ITEMS = [
+    "Basic Magazine", "Close Quarters", "Extra Health", "Extra Regen",
+    "Extra Stamina", "Fleetfoot", "Headshot Booster", "Monster Rounds",
+    "Rapid Rounds", "Mystic Burst", "Enduring Spirit", "Mystic Vulnerability",
+]
+
+
+# ---------- Streetbrawl: three games, one hero each ----------
+
+def game1_round():
+    slot_options = ["Slot 1", "Slot 2", "Slot 3", "Own choice"]
+    slot_weights = [30, 30, 30, 10]
+    picks = random.choices(slot_options, weights=slot_weights, k=3)
+    reroll = random.choices(["No re-roll", "Can re-roll this round"], weights=[70, 30])[0]
+    return picks, reroll
+
+
+def run_game1(hero):
+    print(f"\nGame 1 - {hero}")
+    for r in range(1, ROUNDS + 1):
+        picks, reroll = game1_round()
+        print(f"Round {r}: Pick - {', '.join(picks)} | {reroll}")
+
+
+def run_game2(hero):
+    print(f"\nGame 2 - {hero}")
+    for r in range(1, ROUNDS + 1):
+        colour = random.choice(["Orange", "Green", "Purple"])
+        print(f"Round {r}: Build colour - {colour}")
+
+
+def allocate_ap(levels, ap_budget):
+    spent = [0, 0, 0, 0]
+    remaining = ap_budget
+    while True:
+        upgradeable = [
+            i for i in range(4)
+            if levels[i] &lt; 3 and TIER_COSTS[levels[i] + 1] &lt;= remaining
+        ]
+        if not upgradeable:
+            break
+        choice = random.choice(upgradeable)
+        cost = TIER_COSTS[levels[choice] + 1]
+        levels[choice] += 1
+        spent[choice] += cost
+        remaining -= cost
+    return spent
+
+
+def run_game3(hero):
+    print(f"\nGame 3 - {hero}")
+    levels = [0, 0, 0, 0]
+    for r, ap_budget in enumerate(AP_PER_ROUND, start=1):
+        spent = allocate_ap(levels, ap_budget)
+        line = ", ".join(f"Ability {i + 1} +{spent[i]}AP" for i in range(4))
+        print(f"Round {r}: {line} | Levels now {levels}")
+    print("Round 5: Max out slots")
+
+
+def streetbrawl():
+    hero1, hero2, hero3 = random.sample(HEROES, 3)
+    for i, hero in enumerate((hero1, hero2, hero3), start=1):
+        print(f"{hero} will be used for Game {i}")
+    run_game1(hero1)
+    run_game2(hero2)
+    run_game3(hero3)
+
+
+# ---------- Standard: three heroes to queue for and a random item list ----------
+
+def load_items():
+    try:
+        with open(ITEMS_FILE, "r") as f:
+            items = [line.strip() for line in f if line.strip()]
+    except FileNotFoundError:
+        items = []
+    if not items:
+        print(f"({ITEMS_FILE} not found or empty, using the built-in sample list)")
+        items = SAMPLE_ITEMS
+    return items
+
+
+def standard():
+    slots = random.randint(4, 8)
+    choice = input("Would you like three random heroes to be selected as well? (Y/N) ").strip().upper()
+    if choice == "Y":
+        heroes = random.sample(HEROES, 3)
+        print("The three heroes you will priority queue for are",
+              ", ".join(heroes[:-1]) + " and " + heroes[-1])
+    items = load_items()
+    slots = min(slots, len(items))
+    print(f"You will have to use {slots} items. They are:")
+    for item in random.sample(items, slots):
+        print(f"- {item}")
+
+
+def main():
+    mode = MODE
+    while mode not in ("1", "2"):
+        mode = input("Pick a mode: (1) Streetbrawl or (2) Standard: ").strip()
+    if mode == "1":
+        streetbrawl()
+    else:
+        standard()
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+      </div>
+      <div class="demo-panel demo-out">
+        <div class="demo-bar">
+          <span>Output (recorded run)</span>
+          <button type="button" class="demo-replay">Replay</button>
+        </div>
+        <pre>Pick a mode: (1) Streetbrawl or (2) Standard: <span class="typed">1</span>
+Silver will be used for Game 1
+Warden will be used for Game 2
+Sinclair will be used for Game 3
+
+Game 1 - Silver
+Round 1: Pick - Slot 2, Slot 3, Slot 1 | Can re-roll this round
+Round 2: Pick - Slot 2, Slot 3, Slot 1 | No re-roll
+Round 3: Pick - Slot 1, Slot 2, Slot 3 | No re-roll
+Round 4: Pick - Slot 2, Slot 2, Slot 2 | Can re-roll this round
+Round 5: Pick - Slot 3, Slot 3, Slot 3 | No re-roll
+
+Game 2 - Warden
+Round 1: Build colour - Orange
+Round 2: Build colour - Orange
+Round 3: Build colour - Orange
+Round 4: Build colour - Purple
+Round 5: Build colour - Orange
+
+Game 3 - Sinclair
+Round 1: Ability 1 +0AP, Ability 2 +0AP, Ability 3 +3AP, Ability 4 +3AP | Levels now [0, 0, 2, 2]
+Round 2: Ability 1 +3AP, Ability 2 +3AP, Ability 3 +0AP, Ability 4 +0AP | Levels now [2, 2, 2, 2]
+Round 3: Ability 1 +5AP, Ability 2 +0AP, Ability 3 +0AP, Ability 4 +0AP | Levels now [3, 2, 2, 2]
+Round 4: Ability 1 +0AP, Ability 2 +0AP, Ability 3 +0AP, Ability 4 +5AP | Levels now [3, 2, 2, 3]
+Round 5: Max out slots</pre>
+      </div>
+      <script type="application/json" class="demo-data">[
+  {
+    "t": "out",
+    "s": "Pick a mode: (1) Streetbrawl or (2) Standard: "
+  },
+  {
+    "t": "in",
+    "s": "1"
+  },
+  {
+    "t": "out",
+    "s": "Silver will be used for Game 1\nWarden will be used for Game 2\nSinclair will be used for Game 3\n\nGame 1 - Silver\nRound 1: Pick - Slot 2, Slot 3, Slot 1 | Can re-roll this round\nRound 2: Pick - Slot 2, Slot 3, Slot 1 | No re-roll\nRound 3: Pick - Slot 1, Slot 2, Slot 3 | No re-roll\nRound 4: Pick - Slot 2, Slot 2, Slot 2 | Can re-roll this round\nRound 5: Pick - Slot 3, Slot 3, Slot 3 | No re-roll\n\nGame 2 - Warden\nRound 1: Build colour - Orange\nRound 2: Build colour - Orange\nRound 3: Build colour - Orange\nRound 4: Build colour - Purple\nRound 5: Build colour - Orange\n\nGame 3 - Sinclair\nRound 1: Ability 1 +0AP, Ability 2 +0AP, Ability 3 +3AP, Ability 4 +3AP | Levels now [0, 0, 2, 2]\nRound 2: Ability 1 +3AP, Ability 2 +3AP, Ability 3 +0AP, Ability 4 +0AP | Levels now [2, 2, 2, 2]\nRound 3: Ability 1 +5AP, Ability 2 +0AP, Ability 3 +0AP, Ability 4 +0AP | Levels now [3, 2, 2, 2]\nRound 4: Ability 1 +0AP, Ability 2 +0AP, Ability 3 +0AP, Ability 4 +5AP | Levels now [3, 2, 2, 3]\nRound 5: Max out slots\n"
+  }
+]</script>
+    </div>
+    <p class="demo-caption">Recorded in Streetbrawl mode.</p>
+  </article>
+
+  <h4 class="underline">Tools</h4>
+
+  <article class="entry">
+    <h3>Login and registration system</h3>
+    <div class="proj-meta">
+       <span class="proj-note">Python: hashing, file handling, input validation</span>
+    </div>
+
+    <p class="proj-summary">A command-line system where new users register and existing users log in. Accounts are saved to a text file next to the script. The first account becomes the admin, and only an admin can view the account list. Password rules (minimum length, must contain a number) are settings at the top of the script, and a login attempt ends after three failures.</p>
+    <p class="proj-summary">Passwords are never saved as text. Each one is salted and hashed with scrypt, and the file only holds the salt and the hash. <strong>How I'd improve it:</strong> keep the lockout across restarts, use a database instead of a text file, and add password resets. It is a learning project and is not meant for real accounts.</p>
+    <div class="demo">
+      <div class="demo-panel demo-code">
+        <div class="demo-bar"><span>Python</span></div>
+        <pre tabindex="0" aria-label="Python source code"><code>import getpass
+import hashlib
+import hmac
+import os
+
+# --- Password rules and settings you can change ---
+USERS_FILE = "users.txt"
+MIN_LENGTH = 6
+REQUIRE_DIGIT = True
+MAX_ATTEMPTS = 3
+
+
+def hash_password(password, salt):
+    return hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1).hex()
+
+
+# Each line of the file is  username:salt:hash:role
+def load_users():
+    users = {}
+    try:
+        with open(USERS_FILE, "r") as f:
+            for line in f:
+                parts = line.strip().split(":")
+                if len(parts) == 4:  # skip empty or damaged lines
+                    username, salt, pw_hash, role = parts
+                    users[username] = {"salt": salt, "hash": pw_hash, "role": role}
+    except FileNotFoundError:
+        pass
+    return users
+
+
+def save_user(username, record):
+    with open(USERS_FILE, "a") as f:
+        f.write(f"{username}:{record['salt']}:{record['hash']}:{record['role']}\n")
+
+
+def check_password_rules(username, password):
+    if password == username:
+        return "Password cannot be the same as the username."
+    if len(password) &lt; MIN_LENGTH:
+        return f"Password must be at least {MIN_LENGTH} characters."
+    if REQUIRE_DIGIT and not any(c.isdigit() for c in password):
+        return "Password must contain at least one number."
+    return None
+
+
+def create_account(users):
+    while True:
+        username = input("Choose a username: ").strip()
+        if not username or ":" in username:
+            print("Username cannot be empty or contain a colon.")
+        elif username in users:
+            print("That username is already taken. Please try again.")
+        else:
+            break
+
+    while True:
+        password = getpass.getpass("Choose a password: ")
+        problem = check_password_rules(username, password)
+        if problem is None:
+            break
+        print(problem)
+
+    salt = os.urandom(16)
+    record = {
+        "salt": salt.hex(),
+        "hash": hash_password(password, salt),
+        "role": "admin" if not users else "user",  # the first account is the admin
+    }
+    users[username] = record
+    save_user(username, record)
+    print(f"Account created for {username}! ({record['role']})")
+
+
+def login(users):
+    for attempt in range(MAX_ATTEMPTS):
+        username = input("Username: ").strip()
+        password = getpass.getpass("Password: ")
+        record = users.get(username)
+        if record:
+            attempt_hash = hash_password(password, bytes.fromhex(record["salt"]))
+            if hmac.compare_digest(attempt_hash, record["hash"]):
+                print(f"Welcome, {username}!")
+                return username
+        print("Invalid username or password.")
+    print("Too many failed attempts.")
+    return None
+
+
+def view_accounts(users, current_user):
+    if users[current_user]["role"] != "admin":
+        print("You do not have permission to view the account list.")
+        return
+    print("\n--- Account Listing ---")
+    for username, record in users.items():
+        print(f"- {username} ({record['role']})")
+    print("-----------------------")
+    print(f"Total users = {len(users)}")
+
+
+def main():
+    users = load_users()
+    while True:
+        choice = input("\nDo you want to (r)egister, (l)ogin, (e)xit? ").strip().lower()
+        if choice == "r":
+            create_account(users)
+        elif choice == "l":
+            current_user = login(users)
+            if current_user:
+                view_accounts(users, current_user)
+        elif choice == "e":
+            print("Exiting program. Goodbye!")
+            break
+        else:
+            print("Invalid choice, please enter 'r', 'l' or 'e'.")
+
+
+main()</code></pre>
+      </div>
+      <div class="demo-panel demo-out">
+        <div class="demo-bar">
+          <span>Output (recorded run)</span>
+          <button type="button" class="demo-replay">Replay</button>
+        </div>
+        <pre>
+Do you want to (r)egister, (l)ogin, (e)xit? <span class="typed">r</span>
+Choose a username: <span class="typed">admin</span>
+Choose a password: <span class="typed">*********</span>
+Account created for admin! (admin)
+
+Do you want to (r)egister, (l)ogin, (e)xit? <span class="typed">r</span>
+Choose a username: <span class="typed">user</span>
+Choose a password: <span class="typed">*****</span>
+Password must be at least 6 characters.
+Choose a password: <span class="typed">********</span>
+Password must contain at least one number.
+Choose a password: <span class="typed">*********</span>
+Account created for user! (user)
+
+Do you want to (r)egister, (l)ogin, (e)xit? <span class="typed">l</span>
+Username: <span class="typed">user</span>
+Password: <span class="typed">**********</span>
+Invalid username or password.
+Username: <span class="typed">user</span>
+Password: <span class="typed">*********</span>
+Welcome, user!
+You do not have permission to view the account list.
+
+Do you want to (r)egister, (l)ogin, (e)xit? <span class="typed">l</span>
+Username: <span class="typed">admin</span>
+Password: <span class="typed">*********</span>
+Welcome, admin!
+
+--- Account Listing ---
+- admin (admin)
+- user (user)
+-----------------------
+Total users = 2
+
+Do you want to (r)egister, (l)ogin, (e)xit? <span class="typed">e</span>
+Exiting program. Goodbye!</pre>
+      </div>
+      <script type="application/json" class="demo-data">[
+  {
+    "t": "out",
+    "s": "\nDo you want to (r)egister, (l)ogin, (e)xit? "
+  },
+  {
+    "t": "in",
+    "s": "r"
+  },
+  {
+    "t": "out",
+    "s": "Choose a username: "
+  },
+  {
+    "t": "in",
+    "s": "admin"
+  },
+  {
+    "t": "out",
+    "s": "Choose a password: "
+  },
+  {
+    "t": "in",
+    "s": "*********"
+  },
+  {
+    "t": "out",
+    "s": "Account created for admin! (admin)\n\nDo you want to (r)egister, (l)ogin, (e)xit? "
+  },
+  {
+    "t": "in",
+    "s": "r"
+  },
+  {
+    "t": "out",
+    "s": "Choose a username: "
+  },
+  {
+    "t": "in",
+    "s": "user"
+  },
+  {
+    "t": "out",
+    "s": "Choose a password: "
+  },
+  {
+    "t": "in",
+    "s": "*****"
+  },
+  {
+    "t": "out",
+    "s": "Password must be at least 6 characters.\nChoose a password: "
+  },
+  {
+    "t": "in",
+    "s": "********"
+  },
+  {
+    "t": "out",
+    "s": "Password must contain at least one number.\nChoose a password: "
+  },
+  {
+    "t": "in",
+    "s": "*********"
+  },
+  {
+    "t": "out",
+    "s": "Account created for user! (user)\n\nDo you want to (r)egister, (l)ogin, (e)xit? "
+  },
+  {
+    "t": "in",
+    "s": "l"
+  },
+  {
+    "t": "out",
+    "s": "Username: "
+  },
+  {
+    "t": "in",
+    "s": "user"
+  },
+  {
+    "t": "out",
+    "s": "Password: "
+  },
+  {
+    "t": "in",
+    "s": "**********"
+  },
+  {
+    "t": "out",
+    "s": "Invalid username or password.\nUsername: "
+  },
+  {
+    "t": "in",
+    "s": "user"
+  },
+  {
+    "t": "out",
+    "s": "Password: "
+  },
+  {
+    "t": "in",
+    "s": "*********"
+  },
+  {
+    "t": "out",
+    "s": "Welcome, user!\nYou do not have permission to view the account list.\n\nDo you want to (r)egister, (l)ogin, (e)xit? "
+  },
+  {
+    "t": "in",
+    "s": "l"
+  },
+  {
+    "t": "out",
+    "s": "Username: "
+  },
+  {
+    "t": "in",
+    "s": "admin"
+  },
+  {
+    "t": "out",
+    "s": "Password: "
+  },
+  {
+    "t": "in",
+    "s": "*********"
+  },
+  {
+    "t": "out",
+    "s": "Welcome, admin!\n\n--- Account Listing ---\n- admin (admin)\n- user (user)\n-----------------------\nTotal users = 2\n\nDo you want to (r)egister, (l)ogin, (e)xit? "
+  },
+  {
+    "t": "in",
+    "s": "e"
+  },
+  {
+    "t": "out",
+    "s": "Exiting program. Goodbye!\n"
+  }
+]</script>
+    </div>
+    <p class="demo-caption">Typed passwords are hidden in the real script, so they show as asterisks here.</p>
+  </article>
+
+  <article class="entry">
+    <h3>IP address allocator and port checker</h3>
+    <div class="proj-meta">
+ 
+      <span class="proj-note">Python: ipaddress, sockets, file handling</span>
+    </div>
+    <p class="proj-summary">Takes a network such as <code>192.168.1.0/24</code> and works out its mask, broadcast address and number of usable hosts. It reserves the first ten addresses, assigns the number of addresses you ask for from the next ones, then checks whether a list of ports is open or closed on each assigned address. It prints the addresses it generated as proof and saves them to a text file, and it logs every port check with a time. The network and address count can be set in the script instead of typed in.</p>
+    <p class="proj-summary">It only accepts private address ranges, and it should only be run against networks you own or have permission to test. A port that does not answer is reported as &ldquo;closed or filtered&rdquo; because a firewall and a closed port look the same from outside.</p>
+    <div class="demo">
+      <div class="demo-panel demo-code">
+        <div class="demo-bar"><span>Python</span></div>
+        <pre tabindex="0" aria-label="Python source code"><code>import ipaddress
+import socket
+from datetime import datetime
+from itertools import islice
+
+# --- Settings you can change ---
+NETWORK = ""            # for example "192.168.1.0/24". Leave blank to be asked
+HOST_COUNT = 0          # how many addresses to assign. 0 = ask
+RESERVED_HOSTS = 10     # the first addresses of the network are kept back
+PORTS = [22, 80, 8080]  # ports to check
+PORTS_FILE = "ports.txt"        # optional, one port per line, used instead of PORTS
+TIMEOUT = 0.5           # seconds to wait on each port
+ALLOCATION_FILE = "allocated_ips.txt"
+LOG_FILE = "ip_port_log.txt"
+
+# Only scan networks you own or have permission to test.
+# Public ranges are refused below.
+
+
+def timestamp():
+    return datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def load_ports():
+    try:
+        with open(PORTS_FILE, "r") as f:
+            ports = [int(line.strip()) for line in f if line.strip().isdigit()]
+        if ports:
+            return ports
+    except FileNotFoundError:
+        pass
+    return PORTS
+
+
+def get_network():
+    text = NETWORK
+    while True:
+        if not text:
+            text = input("Enter network (for example 192.168.1.0/24): ").strip()
+        try:
+            net = ipaddress.ip_network(text, strict=False)
+        except ValueError:
+            print("That is not a valid network.")
+        else:
+            if not net.is_private:
+                print("Only private ranges are allowed.")
+            elif net.num_addresses - 2 &lt;= RESERVED_HOSTS:
+                print(f"That network is too small to reserve {RESERVED_HOSTS} addresses.")
+            else:
+                return net
+        text = ""
+
+
+def get_host_count(max_hosts):
+    count = HOST_COUNT
+    while True:
+        if not count:
+            try:
+                count = int(input(f"How many addresses to assign (1 to {max_hosts})? "))
+            except ValueError:
+                print("Please enter a number.")
+                continue
+        if 1 &lt;= count &lt;= max_hosts:
+            return count
+        print(f"Please choose between 1 and {max_hosts}.")
+        count = 0
+
+
+def check_port(ip, port):
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.settimeout(TIMEOUT)
+            result = s.connect_ex((str(ip), port))
+        return "open" if result == 0 else "closed or filtered"
+    except OSError:
+        return "error"
+
+
+net = get_network()
+usable = net.num_addresses - 2
+count = get_host_count(usable - RESERVED_HOSTS)
+
+# Allocate: the first addresses are reserved, the next ones are handed out
+hosts = list(islice(net.hosts(), RESERVED_HOSTS + count))
+reserved = hosts[:RESERVED_HOSTS]
+allocated = hosts[RESERVED_HOSTS:]
+
+print(f"\nNetwork:   {net.network_address}/{net.prefixlen}  (mask {net.netmask})")
+print(f"Broadcast: {net.broadcast_address}")
+print(f"Usable hosts: {usable}")
+print(f"Reserved:  {reserved[0]} to {reserved[-1]} ({len(reserved)} addresses)")
+print(f"Allocated: {len(allocated)} addresses")
+for ip in allocated:
+    print(f"  {ip}")
+
+with open(ALLOCATION_FILE, "w") as f:
+    for ip in allocated:
+        f.write(f"{ip}\n")
+print(f"Saved the allocated addresses to {ALLOCATION_FILE}")
+
+# Check the ports on every allocated address
+ports = load_ports()
+print(f"\nChecking ports {ports} on each address...")
+open_count = 0
+with open(LOG_FILE, "a") as log:
+    for ip in allocated:
+        for port in ports:
+            status = check_port(ip, port)
+            if status == "open":
+                open_count += 1
+            print(f"{ip}:{port} - {status}")
+            log.write(f"{timestamp()} | {ip}:{port} - {status}\n")
+
+print(f"\nDone. {open_count} open port(s) found. Results added to {LOG_FILE}")</code></pre>
+      </div>
+      <div class="demo-panel demo-out">
+        <div class="demo-bar">
+          <span>Output (recorded run)</span>
+          <button type="button" class="demo-replay">Replay</button>
+        </div>
+        <pre>Enter network (for example 192.168.1.0/24): <span class="typed">127.0.0.0/24</span>
+How many addresses to assign (1 to 244)? <span class="typed">4</span>
+
+Network:   127.0.0.0/24  (mask 255.255.255.0)
+Broadcast: 127.0.0.255
+Usable hosts: 254
+Reserved:  127.0.0.1 to 127.0.0.10 (10 addresses)
+Allocated: 4 addresses
+  127.0.0.11
+  127.0.0.12
+  127.0.0.13
+  127.0.0.14
+Saved the allocated addresses to allocated_ips.txt
+
+Checking ports [22, 80, 8080] on each address...
+127.0.0.11:22 - closed or filtered
+127.0.0.11:80 - closed or filtered
+127.0.0.11:8080 - closed or filtered
+127.0.0.12:22 - closed or filtered
+127.0.0.12:80 - closed or filtered
+127.0.0.12:8080 - open
+127.0.0.13:22 - closed or filtered
+127.0.0.13:80 - closed or filtered
+127.0.0.13:8080 - closed or filtered
+127.0.0.14:22 - closed or filtered
+127.0.0.14:80 - closed or filtered
+127.0.0.14:8080 - closed or filtered
+
+Done. 1 open port(s) found. Results added to ip_port_log.txt</pre>
+      </div>
+      <script type="application/json" class="demo-data">[
+  {
+    "t": "out",
+    "s": "Enter network (for example 192.168.1.0/24): "
+  },
+  {
+    "t": "in",
+    "s": "127.0.0.0/24"
+  },
+  {
+    "t": "out",
+    "s": "How many addresses to assign (1 to 244)? "
+  },
+  {
+    "t": "in",
+    "s": "4"
+  },
+  {
+    "t": "out",
+    "s": "\nNetwork:   127.0.0.0/24  (mask 255.255.255.0)\nBroadcast: 127.0.0.255\nUsable hosts: 254\nReserved:  127.0.0.1 to 127.0.0.10 (10 addresses)\nAllocated: 4 addresses\n  127.0.0.11\n  127.0.0.12\n  127.0.0.13\n  127.0.0.14\nSaved the allocated addresses to allocated_ips.txt\n\nChecking ports [22, 80, 8080] on each address...\n127.0.0.11:22 - closed or filtered\n127.0.0.11:80 - closed or filtered\n127.0.0.11:8080 - closed or filtered\n127.0.0.12:22 - closed or filtered\n127.0.0.12:80 - closed or filtered\n127.0.0.12:8080 - open\n127.0.0.13:22 - closed or filtered\n127.0.0.13:80 - closed or filtered\n127.0.0.13:8080 - closed or filtered\n127.0.0.14:22 - closed or filtered\n127.0.0.14:80 - closed or filtered\n127.0.0.14:8080 - closed or filtered\n\nDone. 1 open port(s) found. Results added to ip_port_log.txt\n"
+  }
+]</script>
+    </div>
+    <p class="demo-caption">Recorded against loopback addresses on one machine, with a test listener on a single port, so no real network was scanned.</p>
+  </article>
+
+</main>
+
+<script src="projects.js" defer></script>
+</body>
+</html>

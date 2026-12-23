@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charles Nixon | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <nav class="topnav">
+  <a href="index.html#index">Home</a>
+  <a href="offence.html">Cyber Offence</a>
+  <a href="defence.html"aria-current="page">Cyber Defence</a>
+  <a href="networking.html">Networking</a>
+  <a href="cloud.html">Cloud</a>
+  <a href="projects.html">Projects</a>
+  <a href="certifications.html">Certifications</a>
+</nav>
+</header>
+
+<main class="page">
+    <h1 class="underline">Cyber Defence</h1>
+    <p class="lead tight"><em>Techniques practised in OffSec lab environments. This is lab experience, not production work.</em></p>
+    <p class="notice"><em>OffSec's terms restrict sharing lab walkthroughs and course content, so the entries on this site describe skills
+        at technique level only. There are no machine names, flags, IP addresses, exercise questions, command sequences or screenshots of lab material here.</em></p>
+
+    <br><h4>Detection and monitoring</h4>
+
+  <article class="entry">
+    <h3>Detecting attacker activity with a SIEM</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Wrote searches in a SIEM query language to filter and aggregate logs. I generated common attack activity in a lab (scanning, password guessing, web attacks and privilege escalation) and traced each in the logs, comparing what default logging showed with firewall, authentication and web logs.</dd>
+      <dt>Why it matters</dt>
+      <dd>Detection depends on having the right log sources, and default logging misses a lot.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Central logging, firewall connection logging, alerts on repeated failed logins and spikes of 404 responses, upload validation, and auditing SUID binaries.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1595, T1110, T1190, T1505.003, T1548.001</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Prebuilt SIEM detections</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Ran prebuilt detection searches against demo data and read their logic. They covered account misuse and authentication anomalies by comparing activity with a baseline.</dd>
+      <dt>Why it matters</dt>
+      <dd>Baseline comparison finds anomalies that fixed rules miss.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Alert on account creation followed by an admin group add, disable stale accounts, and monitor domain controller authentication.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1136.001, T1078, T1021</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Network intrusion detection rules</h3>
+
+    <dl>
+      <dt>What I did</dt>
+      <dd>Read and wrote alert rules for a network IDS (rule header, options and content matching), added an external rule feed, and converted an alert rule into a blocking rule.</dd>
+      <dt>Why it matters</dt>
+      <dd>Rules turn known attack patterns into alerts, and a badly written blocking rule can disrupt the business.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Use maintained feeds, tune noisy rules, test prevention rules before enforcing them, and replace cleartext protocols.</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Packet capture and analysis</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Captured traffic with Wireshark and tcpdump, used display filters, followed TCP streams and exported files from captures.</dd>
+      <dt>Why it matters</dt>
+      <dd>Cleartext protocols expose credentials and files to anyone on the path.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Encrypt traffic in transit and monitor for unusual transfers.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1040</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Log analysis and detection scripting</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Read and normalised authentication and web server logs, wrote scripts with regular expressions to flag accepted and failed logins and extract web log fields, and ran the parser across several hosts with an automation tool.</dd>
+      <dt>Why it matters</dt>
+      <dd>Context decides whether a login is malicious, so parsing logs is the basis of detection. Running scripts host by host only suits small environments.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Central log collection in a standard format, alerts on repeated failures, restricted access to log scripts, and a proper log platform at scale.</dd>
+    </dl>
+  </article>
+
+  <h4>Hardening</h4>
+
+  <article class="entry">
+    <h3>Linux host hardening against a benchmark</h3>
+
+    <dl>
+      <dt>What I did</dt>
+      <dd>Used a compliance scanner against a CIS benchmark to find failed checks, then remediated a selection, including file system mount restrictions, file integrity monitoring, mandatory access control and removal of unneeded services.</dd>
+      <dt>Why it matters</dt>
+      <dd>Default builds leave easy escalation and tampering paths.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Benchmark-driven remediation, review changes before accepting a new baseline, and document accepted risks.</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Host firewall configuration</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Created, modified and removed host firewall rules with several Linux firewall tools, set default policies, and applied a default-deny policy that blocked a simulated backdoor connection.</dd>
+      <dt>Why it matters</dt>
+      <dd>A default-deny host firewall limits what an implant can reach.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Use one firewall framework, deny by default with explicit allow rules, plan alternate access before enforcing, and review rules regularly.</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Audit and log integrity</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Configured the audit daemon for early-boot auditing, log retention and low-disk handling, wrote immutable audit rules for sensitive files and privilege changes, and set persistent journal storage.</dd>
+      <dt>Why it matters</dt>
+      <dd>Attackers disable or clear logs, so logging that survives tampering and reboots matters.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Immutable rules, retention settings, and forwarding logs off the host.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1562.012, T1070</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Privilege and access hardening</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Hardened scheduled tasks, SSH, sudo and account settings: restricted cron with an allow list, disabled SSH forwarding, set up dedicated sudo logging, and configured account lockout.</dd>
+      <dt>Why it matters</dt>
+      <dd>Each of these is a real route to privilege escalation or credential theft.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Least privilege everywhere, with allow lists and logging for anything that grants elevated access.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1053.003, T1021.004, T1548.003, T1110</dd>
+    </dl>
+  </article>
+
+  <h4>Data protection and cryptography</h4>
+
+  <article class="entry">
+    <h3>Field-level data protection</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Compared a database holding sensitive customer data in plaintext with versions using tokenisation and field encryption, and compared what a stolen copy exposes.</dd>
+      <dt>Why it matters</dt>
+      <dd>Encrypted or tokenised fields limit the damage when a database is dumped.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Tokenise identifiers, encrypt sensitive fields, manage keys separately, and do not store data you do not need.</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <h3>Public-key cryptography</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Generated key pairs and a self-signed certificate, set up key-based SSH login, and used TLS to wrap a shell session.</dd>
+      <dt>Why it matters</dt>
+      <dd>Keys replace passwords, and encrypted channels hide attacker traffic from simple inspection.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Passphrase-protect keys, validate certificates, disable password SSH logins, and monitor authorized_keys.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1573.002, T1021.004, T1098.004</dd>
+    </dl>
+  </article>
+
+  <h4>Active Directory</h4>
+
+  <article class="entry">
+    <h3>Active Directory fundamentals</h3>
+    <dl>
+      <dt>What I did</dt>
+      <dd>Browsed domain objects in the GUI, queried users and groups with PowerShell including nested group membership, and inspected a Group Policy object and its effective settings.</dd>
+      <dt>Why it matters</dt>
+      <dd>Over-privileged nested groups and readable policy are common Active Directory weaknesses.</dd>
+      <dt>How I'd fix it</dt>
+      <dd>Audit nested groups, limit Domain Admins membership, and use managed service accounts.</dd>
+      <dt>ATT&amp;CK</dt>
+      <dd>T1087.002, T1069.002, T1615</dd>
+    </dl>
+  </article>
+
+</main>
+
+</body>
+</html>
